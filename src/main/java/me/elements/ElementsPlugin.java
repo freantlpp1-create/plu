@@ -239,15 +239,7 @@ public class ElementsPlugin extends JavaPlugin {
             }
             default -> {
                 if (a.length == 0 && p.hasPermission("elements.admin")) menus.openElements(p);
-                else {
-                    Element e = element(p);
-                    p.sendMessage("§6" + e.name() + " §7Passive: " + e.passive);
-                    for (int i = 0; i < 4; i++) {
-                        var ab = e.abilities[i];
-                        p.sendMessage("§e" + (i + 1) + ". " + ab.name() + " §7(" + abilities.cooldown(e, i) + "s, "
-                            + bind(p, i).label + ") " + ab.description());
-                    }
-                }
+                else menus.openInfo(p);
             }
         }
         return true;

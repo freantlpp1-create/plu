@@ -185,6 +185,11 @@ public class Listeners implements Listener {
         else if (a == Action.RIGHT_CLICK_AIR || a == Action.RIGHT_CLICK_BLOCK) fire(p, Trigger.SNEAK_RIGHT);
     }
 
+    @EventHandler(ignoreCancelled = true) public void hotbar(PlayerItemHeldEvent e) {
+        if (!e.getPlayer().isSneaking()) return;
+        if (fire(e.getPlayer(), Trigger.valueOf("SLOT" + (e.getNewSlot() + 1)))) e.setCancelled(true);
+    }
+
     @EventHandler public void sneak(PlayerToggleSneakEvent e) {
         if (!e.isSneaking()) return;
         long now = System.currentTimeMillis();

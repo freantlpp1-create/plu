@@ -148,6 +148,61 @@ public class Abilities {
         set(lastCast, p, 1.5);
         cooldowns.put(key, now() + cooldown(e, slot) * 1000L);
         msg(p, "Used " + e.abilities[slot].name());
+        announce(p, e, slot);
+    }
+
+    /** Shows everyone nearby who used what. */
+    private void announce(Player p, Element e, int slot) {
+        String name = e.abilities[slot].name();
+        // Hiding abilities stay quiet so they still work
+        if (name.equals("Veil") || name.equals("Clone Dance")) return;
+        Particle particle = switch (e) {
+            case FIRE -> Particle.FLAME;
+            case WATER -> Particle.SPLASH;
+            case EARTH, METAL -> Particle.CRIT;
+            case LIGHTNING -> Particle.ELECTRIC_SPARK;
+            case WIND -> Particle.CLOUD;
+            case ICE -> Particle.SNOWFLAKE;
+            case NATURE -> Particle.HAPPY_VILLAGER;
+            case SHADOW -> Particle.SQUID_INK;
+            case VOID, SPACE -> Particle.REVERSE_PORTAL;
+            case SOUND -> Particle.NOTE;
+            case BLOOD -> Particle.DAMAGE_INDICATOR;
+            case ILLUSION -> Particle.WITCH;
+            default -> Particle.END_ROD;
+        };
+        p.swingMainHand();
+        p.getWorld().playSound(p.getLocation(), Sound.BLOCK_BEACON_POWER_SELECT, 1.5f, 1.4f);
+        // Expanding ring at the caster's feet
+        repeat(2, 8, i -> {
+            double radius = 0.6 + i * 0.35;
+            for (int k = 0; k < 24; k++) {
+                double angle = Math.PI * k / 12;
+                p.getWorld().spawnParticle(particle,
+                    p.getLocation().add(Math.cos(angle) * radius, 0.2, Math.sin(angle) * radius), 1, 0, 0, 0, 0);
+            }
+        });
+        // Floating name above their head
+        TextDisplay tag = p.getWorld().spawn(p.getLocation().add(0, 2.6, 0), TextDisplay.class, t -> {
+            t.text(Component.text("§6§l" + name));
+            t.setBillboard(Display.Billboard.CENTER);
+            t.setPersistent(false);
+        });
+        displays.add(tag);
+        repeat(1, 31, i -> {
+            if (i == 30 || !p.isOnline() || p.isDead()) {
+                tag.remove();
+                displays.remove(tag);
+            } else if (tag.isValid()) {
+                Location above = p.getLocation().add(0, 2.6, 0);
+                above.setYaw(0);
+                above.setPitch(0);
+                tag.teleport(above);
+            }
+        });
+        for (Player other : p.getWorld().getPlayers())
+            if (!other.equals(p) && !plugin.allied(p, other) && other.getLocation().distance(p.getLocation()) <= 30)
+                msg(other, "⚠ " + p.getName() + " used " + name);
     }
 
     private LivingEntity need(Player p) {
