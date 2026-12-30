@@ -1,0 +1,18 @@
+# Ground Slam and Repel break blocks like a creeper
+ability-block-damage: true
+# Override any cooldown in seconds, e.g.  FIRE_1: 20
+cooldowns: {}
+# Share of ability damage that always gets through armour (0 = off, 1 = all of it)
+armor-pierce: 0.5
+# No armour in inventory = can't be hurt by players (and can't hurt them)
+naked-protection: true
+heavy-core-chance: 0.25
+mace-limit: 5
+ability-damage: 1.25
+cart-max-damage: 8
+pearl-cooldown: 15
+lunge-cooldown: 15
+team-size: 5
+# Chance a new librarian book is a max level PvP enchant
+pvp-book-chance: 0.75
+easy-stun-slam: true

@@ -1,0 +1,13 @@
+name: Elements
+version: '1.0'
+main: me.elements.ElementsPlugin
+api-version: '1.21'
+commands:
+  element: { description: "Info, or set/reroll (op)", usage: "/element [info|list|set <player> <element>|reroll <player>]" }
+  bind: { description: "Choose ability keys" }
+  ability: { description: "Use an ability", usage: "/ability <1-4>" }
+  essence: { description: "Show essence", usage: "/essence [set <player> <0-5>]" }
+  team: { description: "Team up", usage: "/team invite <player> | accept | leave | list" }
+  invis: { description: "Illusion invisibility toggle" }
+permissions:
+  elements.admin: { default: op }
